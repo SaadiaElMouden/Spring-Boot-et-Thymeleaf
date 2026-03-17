@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>UserManager — Ajouter un utilisateur</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<!-- ── Navbar ──────────────────────────────────── -->
+<nav class="navbar">
+    <a class="navbar-brand" href="/">
+        <div class="brand-icon">👤</div>
+        <span>User<em>Manager</em></span>
+    </a>
+    <ul class="navbar-nav">
+        <li><a class="nav-link" href="/">Utilisateurs</a></li>
+        <li><a class="nav-link active" th:href="@{/signup}">+ Ajouter</a></li>
+    </ul>
+</nav>
+
+<!-- ── Main ─────────────────────────────────────── -->
+<main class="main-wrapper">
+
+    <div class="page-header">
+        <div class="badge">Nouveau compte</div>
+        <h1>Ajouter un utilisateur</h1>
+        <p>Remplissez le formulaire pour créer un nouvel utilisateur.</p>
+    </div>
+
+    <div class="form-card">
+        <div class="card">
+
+            <!-- Formulaire — logique Thymeleaf conservée intégralement -->
+            <form action="#" th:action="@{/adduser}" th:object="${user}" method="post" novalidate>
+
+                <!-- Champ Nom -->
+                <div class="form-group">
+                    <label class="form-label" for="name">Nom complet</label>
+                    <input
+                        type="text"
+                        id="name"
+                        class="form-control"
+                        th:field="*{name}"
+                        th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'"
+                        placeholder="Ex : Jean Dupont"
+                        autocomplete="name"
+                    />
+                    <span class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+                </div>
+
+                <!-- Champ Email -->
+                <div class="form-group">
+                    <label class="form-label" for="email">Adresse e-mail</label>
+                    <input
+                        type="text"
+                        id="email"
+                        class="form-control"
+                        th:field="*{email}"
+                        th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'"
+                        placeholder="Ex : jean.dupont@email.com"
+                        autocomplete="email"
+                    />
+                    <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="form-footer">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        ✅ Ajouter l'utilisateur
+                    </button>
+                    <a class="btn btn-outline btn-lg" href="/">Annuler</a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

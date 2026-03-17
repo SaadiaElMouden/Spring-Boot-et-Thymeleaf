@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>UserManager — Liste des utilisateurs</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<!-- ── Navbar ──────────────────────────────────── -->
+<nav class="navbar">
+    <a class="navbar-brand" href="/">
+        <div class="brand-icon">👤</div>
+        <span>User<em>Manager</em></span>
+    </a>
+    <ul class="navbar-nav">
+        <li><a class="nav-link active" href="/">Utilisateurs</a></li>
+        <li><a class="nav-link" th:href="@{/signup}">+ Ajouter</a></li>
+    </ul>
+</nav>
+
+<!-- ── Main ─────────────────────────────────────── -->
+<main class="main-wrapper">
+
+    <div class="page-header">
+        <div class="badge">Gestion des utilisateurs</div>
+        <h1>Liste des utilisateurs</h1>
+        <p>Consultez, modifiez ou supprimez les comptes enregistrés.</p>
+    </div>
+
+    <!-- th:switch conservé intégralement -->
+    <div th:switch="${users}">
+
+        <!-- Cas : aucun utilisateur -->
+        <div class="card" th:case="null">
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <h3>Aucun utilisateur pour le moment</h3>
+                <p>Commencez par ajouter votre premier utilisateur.</p>
+                <a class="btn btn-primary btn-lg" th:href="@{/signup}">
+                    ＋ Ajouter un utilisateur
+                </a>
+            </div>
+        </div>
+
+        <!-- Cas : liste avec utilisateurs -->
+        <div th:case="*">
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>Tous les utilisateurs</h2>
+                    <a class="btn btn-primary" th:href="@{/signup}">＋ Nouvel utilisateur</a>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <!-- Premier tbody : conservé vide (structure originale) -->
+                        <tbody></tbody>
+                        <!-- Second tbody : itération Thymeleaf -->
+                        <tbody>
+                            <tr th:each="user, stat : ${users}">
+                                <td>
+                                    <span style="color:var(--text-muted);font-size:.8rem;" th:text="${stat.count}"></span>
+                                </td>
+                                <td>
+                                    <div class="user-name-cell">
+                                        <div class="avatar" th:text="${#strings.substring(user.name,0,1)}"></div>
+                                        <span th:text="${user.name}"></span>
+                                    </div>
+                                </td>
+                                <td th:text="${user.email}" style="color:var(--text-secondary);"></td>
+                                <td>
+                                    <div class="td-actions">
+                                        <a class="btn btn-edit" th:href="@{/edit/{id}(id=${user.id})}">✏ Modifier</a>
+                                        <a class="btn btn-danger" th:href="@{/delete/{id}(id=${user.id})}"
+                                           onclick="return confirm('Confirmer la suppression de cet utilisateur ?')">
+                                            🗑 Supprimer
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div><!-- /th:switch -->
+
+</main>
+
+</body>
+</html>
